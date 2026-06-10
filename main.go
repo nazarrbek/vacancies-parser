@@ -10,5 +10,5 @@ func main() {
 	http.ListenAndServe("localhost:8080", nil)
 }
 func sayHello(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintf(w, "hello")
+	fmt.Fprintf(w, "hellos")
 }
