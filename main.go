@@ -1,14 +1,12 @@
 package main
 
-import (
-	"fmt"
-	"net/http"
-)
+import "net/http"
 
 func main() {
-	http.HandleFunc("/", sayHello)
+	http.HandleFunc("/ping", statusChecker)
 	http.ListenAndServe("localhost:8080", nil)
 }
-func sayHello(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintf(w, "helloss")
+
+func statusChecker(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(200)
 }
